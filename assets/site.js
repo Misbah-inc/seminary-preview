@@ -13,13 +13,6 @@ addEventListener('keydown', e => {
   if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
 });
 
-// Mark the current season (calculated calendar, so it can differ by a day from sighting).
-try {
-  const m = +new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { month: 'numeric' }).format(new Date());
-  const s = m >= 10 ? 'shawwal' : m >= 7 ? 'rajab' : m >= 3 ? 'rabi' : m >= 1 ? 'muharram' : '';
-  if (s) document.querySelectorAll(`[data-season="${s}"] .now`).forEach(e => { e.hidden = false; });
-} catch (e) { /* the label is optional */ }
-
 const form = document.querySelector('#interest');
 if (form) {
   const courses = [...form.elements.course];
@@ -30,7 +23,7 @@ if (form) {
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const err = form.querySelector('.err');
-    const done = document.querySelector('#done');
+    const done = form.querySelector('#done');
     const say = t => { done.textContent = t; done.hidden = false; done.focus(); };
     err.hidden = true;
     if (!courses.some(x => x.checked)) {
@@ -43,7 +36,7 @@ if (form) {
     try {
       const r = await fetch(FORM_ENDPOINT, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
       if (!r.ok) throw new Error(r.status);
-      form.hidden = true;
+      form.reset();
       say('Thank you. We will email you when registration opens.');
     } catch (_) {
       err.textContent = 'Your answers could not be sent. Please check your connection and try again.';
