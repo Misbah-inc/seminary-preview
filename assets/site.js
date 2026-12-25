@@ -4,13 +4,13 @@ const FORM_ENDPOINT = "";
 const menuBtn = document.querySelector('.mb');
 const menu = document.querySelector('.hd nav');
 function setMenu(open) {
-  menu.classList.toggle('open', open);
+  menu.classList.toggle('menu-open', open);
   menuBtn.setAttribute('aria-expanded', open);
   menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
 }
-menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('menu-open')));
 addEventListener('keydown', e => {
-  if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
+  if (e.key === 'Escape' && menu.classList.contains('menu-open')) { setMenu(false); menuBtn.focus(); }
 });
 
 const form = document.querySelector('#interest');

@@ -64,8 +64,8 @@ nav{display:flex;align-items:center;gap:28px}
 /* Doorways: a tiled frame around a pointed arch, side by side like the rooms of a madrasa courtyard */
 .door{background:var(--girih),var(--tile);padding:18px 16px 0;border:1px solid var(--gold);height:100%}
 .gold{clip-path:url(#arch);background:linear-gradient(#f3dfb2,#a87a2d);padding:3px 3px 0;aspect-ratio:3/4.5}
-.open{clip-path:url(#arch);position:relative;height:100%;overflow:hidden;background:var(--deep)}
-.open>img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.gold>.open{clip-path:url(#arch);position:relative;height:100%;overflow:hidden;background:var(--deep)}
+.gold>.open>img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 a:hover .open>img{transform:scale(1.06)}
 .court{background:linear-gradient(var(--cream) 60%,#e9e2c8)}
 .arcade{display:grid;grid-template-columns:repeat(4,1fr);margin-top:46px;border:1px solid var(--gold);border-width:10px 1px 16px;border-color:var(--deep);outline:1px solid var(--gold);box-shadow:0 40px 60px -30px #0007}
@@ -89,7 +89,7 @@ a:hover .open>img{transform:scale(1.06)}
 
 /* A manuscript leaf: the lesson in the middle, notes around it */
 .leaf{margin-top:46px;padding:16px;background:radial-gradient(ellipse at center,#fffaea,#f3e8c8);border:1px solid #cdb67e;box-shadow:0 30px 60px -28px #0006}
-.rule{border:4px double var(--gold);display:grid;grid-template-columns:1fr 2.1fr 1fr;grid-template-areas:"read lesson ask" "talk talk talk"}
+.rule{border:4px double var(--gold);display:grid;grid-template-columns:1fr 2.1fr 1fr;grid-template-areas:"room room room" "read lesson ask" "talk talk talk"}
 .leaf article{padding:30px 26px;text-align:center}
 .leaf .ar{font:700 1.9rem/1.5 Amiri,serif;color:var(--goldt)}
 .leaf h3{margin-bottom:6px}
@@ -100,6 +100,8 @@ a:hover .open>img{transform:scale(1.06)}
 .m0 p:last-child{font-size:1.1rem;max-width:44ch;margin-inline:auto}
 .m1{grid-area:read;align-self:center}.m2{grid-area:ask;align-self:center}
 .m3{grid-area:talk;border-top:1px solid var(--gold)}
+.m4{grid-area:room;border-bottom:1px solid var(--gold)}
+.m3 p:last-child,.m4 p:last-child{max-width:62ch;margin-inline:auto}
 
 /* Teachers */
 .dark{background:radial-gradient(ellipse at 50% 0,#2f4a38,var(--deep) 70%);color:var(--cream)}
@@ -135,7 +137,7 @@ footer a{color:#e9e5d0;padding:8px 0}
 .list article>div:last-child{padding:26px;display:flex;flex-direction:column;align-items:flex-start}
 .list .door{padding:14px 12px 0;display:flex;align-items:flex-end}
 .list .gold{width:100%;height:100%;min-height:290px;aspect-ratio:auto}
-.list .open{position:relative}.list .open>img{position:absolute;inset:0}
+.list .open{position:relative}.list .gold>.open>img{position:absolute;inset:0}
 .list h2{font-size:1.65rem}
 .list dl{width:100%;margin:16px 0 22px;font-size:.96rem}
 .list dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
@@ -167,8 +169,8 @@ fieldset{border:0;padding:0;min-width:0}
 
 @media(max-width:940px){
 .mb{display:grid;place-items:center}
-.hd nav{display:none;position:absolute;top:76px;left:0;right:0;background:#14231af7;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 24px;border-bottom:1px solid var(--gold)}
-.hd nav.open{display:flex}
+.hd nav{display:none;position:absolute;top:76px;left:0;right:0;background:var(--deep);flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 24px;border-bottom:1px solid var(--gold)}
+.hd nav.menu-open{display:flex}
 .hd nav a:not(.btn){padding:15px 0;font-size:1.08rem;border-bottom:1px solid #ffffff1a}
 .hd nav .btn{margin-top:18px;min-height:52px}
 .arcade{grid-template-columns:1fr 1fr}
@@ -203,7 +205,7 @@ body{font-size:16.5px}
 .stars{gap:18px 10px}
 .stars b{font-size:.93rem}
 .leaf{padding:9px}
-.rule{grid-template-columns:1fr 1fr;grid-template-areas:"lesson lesson" "read ask" "talk talk"}
+.rule{grid-template-columns:1fr 1fr;grid-template-areas:"room room" "lesson lesson" "read ask" "talk talk"}
 .leaf article{padding:22px 14px}
 .m0{border-width:0 0 1px;padding-block:30px!important}
 .m1{border-right:1px solid var(--gold);align-self:stretch}.m2{align-self:stretch}
