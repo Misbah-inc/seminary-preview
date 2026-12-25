@@ -1,39 +1,51 @@
 window.FIND = [
 [
-"Course 1",
-"Short description of the course. To be announced",
+"Knowing the Imam of our time",
+"An example of a course for this season. Rajab Shaban Ramadan",
 "Course",
-"courses/#course-1"
+"courses/#rajab"
 ],
 [
-"Course 2",
-"Short description of the course. To be announced",
+"Ziyarah: its meaning and manners",
+"An example of a course for this season. Shawwal Dhul-Qadah Dhul-Hijjah",
 "Course",
-"courses/#course-2"
+"courses/#shawwal"
 ],
 [
-"Course 3",
-"Short description of the course. To be announced",
+"The maqtal: what happened at Karbala",
+"An example of a course for this season. Muharram Safar",
 "Course",
-"courses/#course-3"
+"courses/#muharram"
 ],
 [
-"Course 4",
-"Short description of the course. To be announced",
+"Lessons from the Fatimiyya days",
+"An example of a course for this season. Rabi al-Awwal Rabi al-Thani Jumada al-Awwal Jumada al-Thani",
 "Course",
-"courses/#course-4"
+"courses/#rabi"
 ],
 [
-"Course 5",
-"Short description of the course. To be announced",
-"Course",
-"courses/#course-5"
+"Rajab, Shaban, Ramadan",
+"season courses Rajab Shaban Ramadan",
+"Season",
+"courses/#rajab"
 ],
 [
-"Course 6",
-"Short description of the course. To be announced",
-"Course",
-"courses/#course-6"
+"Shawwal, Dhul-Qadah, Dhul-Hijjah",
+"season courses Shawwal Dhul-Qadah Dhul-Hijjah",
+"Season",
+"courses/#shawwal"
+],
+[
+"Muharram, Safar",
+"season courses Muharram Safar",
+"Season",
+"courses/#muharram"
+],
+[
+"Rabi al-Awwal to Jumada al-Thani",
+"season courses Rabi al-Awwal Rabi al-Thani Jumada al-Awwal Jumada al-Thani",
+"Season",
+"courses/#rabi"
 ],
 [
 "Teacher 1",
