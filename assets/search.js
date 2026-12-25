@@ -48,6 +48,18 @@ window.FIND = [
 "courses/#rabi"
 ],
 [
+"Teachings of the Ahl al-Bayt",
+"What we believe and why, learned from the words of the Ahl al-Bayt, peace be upon them. six month long course maarif aqaid language المعارف",
+"Six-month course",
+"courses/#maarif"
+],
+[
+"Arabic",
+"Learn to understand the Quran, the duas and the ziyarat in their own language, little by little. six month long course maarif aqaid language العربية",
+"Six-month course",
+"courses/#arabic"
+],
+[
 "Teacher 1",
 "Field of study and a short introduction.",
 "Teacher",

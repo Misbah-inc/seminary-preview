@@ -96,21 +96,21 @@ const seen = new IntersectionObserver(list => list.forEach(x => {
 }), { threshold: 0.3 });
 document.querySelectorAll('.stage,.niches li').forEach(x => { x.classList.add('wait'); seen.observe(x); });
 
-// The astrolabe: drag it, tap a month, or use the arrows.
+// The astrolabe: it follows the season buttons, and can also be turned by hand.
 const dial = document.querySelector('.dial');
 if (dial) {
   const panels = [...document.querySelectorAll('.season')], marks = [...dial.querySelectorAll('.mo')];
+  const picks = document.querySelector('.picks'), buttons = [...picks.querySelectorAll('button')];
   const svg = dial.querySelector('svg'), ring = dial.querySelector('.ring'), rete = dial.querySelector('.rete');
-  let turn = 0, at = 0, grip = null;
+  let turn = 0, grip = null;
   const set = t => { turn = t; ring.style.transform = `rotate(${t}deg)`; rete.style.transform = `rotate(${-t * 0.7}deg)`; };
-  const show = i => {
-    at = (i + panels.length) % panels.length;
-    const p = panels[at];
+  const pick = id => {
+    const p = panels.find(x => x.dataset.season === id);
     set(turn + ((-p.dataset.angle - turn) % 360 + 540) % 360 - 180);
     panels.forEach(x => { x.hidden = x !== p; });
-    marks.forEach(x => x.classList.toggle('on', x.dataset.season === p.dataset.season));
+    marks.forEach(x => x.classList.toggle('on', x.dataset.season === id));
+    buttons.forEach(x => x.setAttribute('aria-pressed', x.dataset.season === id));
   };
-  const pick = id => show(panels.findIndex(p => p.dataset.season === id));
   const angle = e => { const r = svg.getBoundingClientRect(); return Math.atan2(e.clientX - r.left - r.width / 2, r.top + r.height / 2 - e.clientY) * 180 / Math.PI; };
   svg.addEventListener('pointerdown', e => { grip = { last: angle(e), moved: 0, mark: e.target.closest('.mo') }; });
   svg.addEventListener('pointermove', e => {
@@ -128,10 +128,8 @@ if (dial) {
   };
   svg.addEventListener('pointerup', drop);
   svg.addEventListener('pointercancel', drop);
-  const [back, next] = dial.querySelectorAll('button');
-  dial.querySelector('.turn').hidden = false;
-  back.addEventListener('click', () => show(at - 1));
-  next.addEventListener('click', () => show(at + 1));
+  picks.hidden = false;
+  buttons.forEach(x => x.addEventListener('click', () => pick(x.dataset.season)));
   pick(today || panels[0].dataset.season);
 }
 
