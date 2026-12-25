@@ -46,6 +46,46 @@ if (form) {
   });
 }
 
+// Search box: looks through assets/search.js, which the build writes from content.json.
+const find = document.querySelector('.find');
+const box = find.querySelector('input'), hits = find.querySelector('.hits'), none = find.querySelector('.none');
+const plain = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f]/g, '');
+const local = location.protocol === 'file:';
+function search() {
+  const words = plain(box.value).split(/\s+/).filter(Boolean);
+  hits.replaceChildren();
+  const found = !words.length ? [] : window.FIND
+    .map(([title, text, kind, to]) => {
+      const t = plain(title), all = t + ' ' + plain(text + ' ' + kind);
+      return words.every(w => all.includes(w)) && { title, kind, to, rank: words.every(w => t.includes(w)) ? 0 : 1 };
+    })
+    .filter(Boolean).sort((a, b) => a.rank - b.rank).slice(0, 7);
+  for (const f of found) {
+    const li = document.createElement('li'), a = document.createElement('a'), k = document.createElement('span');
+    a.href = find.dataset.root + (local ? f.to.replace(/\/(?=$|#)/, '/index.html') : f.to);
+    a.textContent = f.title; k.textContent = f.kind; a.append(k); li.append(a); hits.append(li);
+  }
+  hits.hidden = !found.length;
+  none.hidden = !words.length || !!found.length;
+  none.textContent = none.hidden ? '' : 'Nothing found. Try another word.';
+}
+const shut = () => { hits.hidden = none.hidden = true; };
+box.addEventListener('input', search);
+box.addEventListener('focus', search);
+find.addEventListener('submit', e => { e.preventDefault(); search(); hits.querySelector('a')?.click(); });
+find.addEventListener('keydown', e => {
+  const all = [box, ...hits.querySelectorAll('a')], i = all.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault(); all[(i + (e.key === 'ArrowDown' ? 1 : all.length - 1)) % all.length].focus();
+  } else if (e.key === 'Escape' && !(hits.hidden && none.hidden)) { e.stopPropagation(); box.focus(); shut(); }
+});
+find.addEventListener('focusout', e => { if (!find.contains(e.relatedTarget)) shut(); });
+hits.addEventListener('click', () => { shut(); box.value = ''; if (menu.classList.contains('menu-open')) setMenu(false); });
+
+// A link to one question opens it.
+const openAsked = () => { const d = document.getElementById(location.hash.slice(1)); if (d?.tagName === 'DETAILS') d.open = true; };
+openAsked(); addEventListener('hashchange', openAsked);
+
 // When opened straight from a folder (no web server), point folder links at their index.html.
 if (location.protocol === 'file:') {
   document.querySelectorAll('a[href]').forEach(a => {
